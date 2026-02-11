@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${empleado.idEmpleado > 0} ? 'Editar Empleado' : 'Nuevo Empleado'">
+        Formulario Empleado
+    </title>
+    <link rel="stylesheet" th:href="@{/css/empleados/formularios.css}"/>
+</head>
+<body>
+<h1 th:text="${empleado.idEmpleado > 0} ? 'Editar Empleado' : 'Crear Nuevo Empleado'"></h1>
+
+<!-- FORMULARIO CREAR -->
+<form th:if="${empleado.idEmpleado == 0}"
+      th:action="@{/empleados/nuevo}"
+      th:object="${empleado}"
+      method="post"
+      class="submenu crear">
+
+    <div>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre"
+               th:field="*{nombre}"
+               maxlength="30"
+               required/>
+    </div>
+
+    <div>
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" id="apellidos"
+               th:field="*{apellidos}"
+               maxlength="70"
+               required/>
+    </div>
+
+    <div>
+        <label for="dni">DNI:</label>
+        <input type="text" id="dni"
+               th:field="*{dni}"
+               maxlength="9"
+               required/>
+    </div>
+
+    <div>
+        <label for="sueldo">Sueldo:</label>
+        <input type="number" step="0.01" id="sueldo"
+               th:field="*{sueldo}"
+               min="0"
+               required/>
+    </div>
+
+    <div>
+        <button type="submit" class="button crear">Guardar</button>
+        <a th:href="@{/empleados}" class="button volver">Cancelar</a>
+    </div>
+</form>
+
+<!-- FORMULARIO EDITAR -->
+<form th:if="${empleado.idEmpleado > 0}"
+      th:action="@{/empleados/editar/{id}(id=${empleado.idEmpleado})}"
+      th:object="${empleado}"
+      method="post"
+      class="submenu modificar">
+
+    <input type="hidden" th:field="*{idEmpleado}"/>
+
+    <div>
+        <label for="nombreEditar">Nombre:</label>
+        <input type="text" id="nombreEditar"
+               th:field="*{nombre}"
+               maxlength="30"
+               required/>
+    </div>
+
+    <div>
+        <label for="apellidosEditar">Apellidos:</label>
+        <input type="text" id="apellidosEditar"
+               th:field="*{apellidos}"
+               maxlength="70"
+               required/>
+    </div>
+
+    <div>
+        <label for="dniEditar">DNI:</label>
+        <input type="text" id="dniEditar"
+               th:field="*{dni}"
+               maxlength="9"
+               required/>
+    </div>
+
+    <div>
+        <label for="sueldoEditar">Sueldo:</label>
+        <input type="number" step="0.01" id="sueldoEditar"
+               th:field="*{sueldo}"
+               min="0"
+               required/>
+    </div>
+
+    <div>
+        <button type="submit" class="button modificar">Actualizar</button>
+        <a th:href="@{/empleados}" class="button volver">Cancelar</a>
+    </div>
+</form>
+</body>
+</html>

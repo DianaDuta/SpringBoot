@@ -1,0 +1,49 @@
+/* ----------------------------------------------
+   Sección Listar Clientes
+   ---------------------------------------------*/
+.listado {
+    background-color: #f1f8e9;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.listado table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.listado th,
+.listado td {
+    border: 1px solid #ccc;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.listado thead {
+    background-color: #dcedc8;
+}
+
+.listado tr:hover {
+    background-color: #e8f5e9;
+}
+
+/* Botones en listado */
+.listado .button.modificar {
+    background-color: #4db6ac;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.listado .button.volver {
+    background-color: #9575cd;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+}

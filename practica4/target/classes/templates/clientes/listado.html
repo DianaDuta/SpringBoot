@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Modificar Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/clientes/listado.css}"/>
+  </head>
+  <body>
+    <div class="listado">
+      <h1>Modificar Cliente</h1>
+
+      <table>
+        <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${clientes}">
+          <td th:text="${c.idCliente}">1</td>
+          <td th:text="${c.nombre}">Juan</td>
+          <td th:text="${c.apellidos}">Pérez</td>
+          <td>
+            <a th:href="@{/clientes/editar/{id}(id=${c.idCliente})}"class="button modificar">Editar</a>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+
+      <a th:href="@{/clientes}" class="button volver">Volver</a>
+    </div>
+  </body>
+</html>

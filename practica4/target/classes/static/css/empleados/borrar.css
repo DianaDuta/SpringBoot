@@ -1,0 +1,67 @@
+/* empleado/borrar.css */
+
+.borrar-lista {
+    width: 90%;
+    margin: 2rem auto;
+    font-family: Arial, sans-serif;
+}
+
+.borrar-lista h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #444;
+}
+
+.borrar-lista table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.borrar-lista th,
+.borrar-lista td {
+    padding: 0.75rem;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.borrar-lista th {
+    background-color: #B5EAD7;
+    color: #333;
+}
+
+.borrar-lista tr:nth-child(even) {
+    background-color: #FFDAC1;
+}
+
+.borrar-lista tr:nth-child(odd) {
+    background-color: #FFF;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin-right: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #333;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Botón Borrar */
+.button.borrar {
+    background-color: #FFB3BA;
+}
+.button.borrar:hover {
+    background-color: #e09995;
+}
+
+/* Botón Volver */
+.button.volver {
+    background-color: #B5EAD7;
+}
+.button.volver:hover {
+    background-color: #9cd1bf;
+}

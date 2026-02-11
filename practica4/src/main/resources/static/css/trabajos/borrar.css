@@ -1,0 +1,41 @@
+
+.borrar-lista {
+    background-color: #ffe4ec;   /* rosa pastel suave */
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.borrar-lista th,
+.borrar-lista td {
+    border: 1px solid #e0dcd4;   /* gris cálido claro */
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.borrar-lista thead {
+    background-color: #ffd8b1;   /* melocotón pastel */
+}
+
+.borrar-lista tr:hover {
+    background-color: #fff4e6;   /* crema muy suave */
+}
+
+/* Botones en borrado */
+.borrar-lista .button.borrar {
+    background-color: #ffab91;   /* salmón pastel */
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.borrar-lista .button.volver {
+    background-color: #b39ddb;   /* violeta pastel */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 10px;
+    display: inline-block;
+}

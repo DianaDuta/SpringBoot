@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+  <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>Menú Clientes</title>
+      <link rel="stylesheet" th:href="@{/css/aspecto_menus.css}" />
+  </head>
+  <body>
+    <h1>Clientes</h1>
+
+    <div class="submenu">
+      <a th:href="@{/clientes/nuevo}" class="button crear">Crear Nuevo Cliente</a>
+      <a th:href="@{/clientes/lista}" class="button modificar">Modificar Cliente</a>
+      <a th:href="@{/clientes/borrar}" class="button borrar">Borrar Cliente</a>
+      <a th:href="@{/}" class="button volver">Volver al Menú Principal</a>
+    </div>
+  </body>
+</html>
+
+

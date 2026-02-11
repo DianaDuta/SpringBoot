@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Borrar Cliente</title>
+  <link rel="stylesheet" th:href="@{/css/clientes/borrar.css}"/>
+</head>
+<body>
+<div class="borrar-lista">
+  <h1>Borrar Cliente</h1>
+
+  <table>
+    <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellidos</th>
+      <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${clientes}">
+      <td th:text="${c.idCliente}">1</td>
+      <td th:text="${c.nombre}">María</td>
+      <td th:text="${c.apellidos}">Gómez</td>
+      <td>
+        <form th:action="@{/clientes/borrar/{id}(id=${c.idCliente})}"
+              method="post"
+              onsubmit="return confirm('¿Eliminar cliente?' );">
+          <button type="submit" class="button borrar">Borrar</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <a th:href="@{/clientes}" class="button volver">Volver</a>
+</div>
+</body>
+</html>

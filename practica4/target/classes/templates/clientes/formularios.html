@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title th:text="${cliente.getIdCliente() > 0} ? 'Editar Cliente' : 'Nuevo Cliente'">
+            Formulario Cliente
+        </title>
+        <link rel="stylesheet" th:href="@{/css/clientes/formularios.css}"/>
+    </head>
+    <body>
+        <h1 th:text="${cliente.getIdCliente() > 0} ? 'Editar Cliente' : 'Crear Nuevo Cliente'"></h1>
+
+        <!-- FORMULARIO CREAR -->
+        <form th:if="${cliente.getIdCliente() == 0}"
+              th:action="@{/clientes/nuevo}"
+              th:object="${cliente}"
+              method="post"
+              class="submenu crear">
+
+            <div>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" th:field="*{nombre}" maxlength="30" required />
+            </div>
+
+            <div>
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" id="apellidos" th:field="*{apellidos}" maxlength="70" required />
+            </div>
+
+            <div>
+                <label for="fechaNac">Fecha de Nacimiento:</label>
+                <input type="date" id="fechaNac" th:field="*{fechaNac}" required/>
+            </div>
+
+            <div>
+                <span>Sexo:</span>
+                <label><input type="radio" th:field="*{sexo}" value="M"/> Masculino</label>
+                <label><input type="radio" th:field="*{sexo}" value="F"/> Femenino</label>
+            </div>
+
+            <div>
+                <span>Casado:</span>
+                <label><input type="checkbox" th:field="*{casado}"/> Casado/a</label>
+            </div>
+
+            <div>
+                <button type="submit" class="button crear">Guardar</button>
+                <a th:href="@{/clientes}" class="button volver">Cancelar</a>
+            </div>
+        </form>
+
+        <!-- FORMULARIO EDITAR -->
+        <form th:if="${cliente.idCliente > 0}"
+              th:action="@{/clientes/editar/{id}(id=${cliente.idCliente})}"
+              th:object="${cliente}"
+              method="post"
+              class="submenu modificar">
+
+            <!-- Campo oculto para el ID -->
+            <input type="hidden" th:field="*{idCliente}"/>
+
+            <div>
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombreEditar" th:field="*{nombre}" maxlength="30" required />
+            </div>
+
+            <div>
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" id="apellidosEditar" th:field="*{apellidos}" maxlength="70" required />
+            </div>
+
+            <div>
+                <label for="fechaNac">Fecha de Nacimiento:</label>
+                <input type="date" id="fechaNacEditar" th:field="*{fechaNac}" required/>
+            </div>
+
+            <div>
+                <span>Sexo:</span>
+                <label><input type="radio" th:field="*{sexo}" value="M"/> Masculino</label>
+                <label><input type="radio" th:field="*{sexo}" value="F"/> Femenino</label>
+            </div>
+
+            <div>
+                <span>Casado:</span>
+                <label><input type="checkbox" th:field="*{casado}"/> Casado/a</label>
+            </div>
+
+            <div>
+                <button type="submit" class="button modificar">Actualizar</button>
+                <a th:href="@{/clientes}" class="button volver">Cancelar</a>
+            </div>
+        </form>
+    </body>
+</html>
+
+

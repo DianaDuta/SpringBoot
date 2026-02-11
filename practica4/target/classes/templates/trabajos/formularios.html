@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${trabajo.idTrabajo > 0
+                   ? 'Editar Trabajo'
+                   : 'Nuevo Trabajo'}">
+        Formulario Trabajo
+    </title>
+    <link rel="stylesheet" th:href="@{/css/trabajos/formularios.css}"/>
+</head>
+<body>
+<h1 th:text="${trabajo.idTrabajo > 0
+                 ? 'Editar Trabajo'
+                 : 'Crear Nuevo Trabajo'}"></h1>
+
+<form th:if="${trabajo.idTrabajo == 0}"
+      th:action="@{/trabajos/nuevo}"
+      th:object="${trabajo}"
+      method="post"
+      class="submenu crear">
+
+    <div>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre"
+               th:field="*{nombre}"
+               maxlength="30"
+               required/>
+    </div>
+
+    <div>
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion"
+                  th:field="*{descripcion}"
+                  maxlength="200"></textarea>
+    </div>
+
+    <div>
+        <label for="idClienteNuevo">Cliente:</label>
+        <select id="idClienteNuevo" th:field="*{idTrabajo}" required>
+            <option th:each="c : ${clientes}"
+                    th:value="${c.getIdCliente()}"
+                    th:text="${c.getNombre()} + ' ' + ${c.getApellidos()}">
+                Cliente
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <button type="submit" class="button crear">Guardar</button>
+        <a th:href="@{/trabajos}" class="button volver">Cancelar</a>
+    </div>
+</form>
+
+<form th:if="${trabajo.idTrabajo > 0}"
+      th:action="@{/trabajos/editar/{id}(id=${trabajo.idTrabajo})}"
+      th:object="${trabajo}"
+      method="post"
+      class="submenu modificar">
+
+    <input type="hidden" th:field="*{idTrabajo}"/>
+
+    <div>
+        <label for="nombreEditar">Nombre:</label>
+        <input type="text" id="nombreEditar"
+               th:field="*{nombre}"
+               maxlength="30"
+               required
+        />
+    </div>
+
+    <div>
+        <label for="descripcionEditar">Descripción:</label>
+        <textarea id="descripcionEditar"
+                  th:field="*{descripcion}"
+                  maxlength="200"></textarea>
+    </div>
+
+    <div>
+        <label for="idClienteEditar">Cliente:</label>
+        <select id="idClienteEditar" th:field="*{idTrabajo}" required>
+            <option th:each="c : ${clientes}"
+                    th:value="${c.getIdCliente()}"
+                    th:text="${c.getNombre()} + ' ' + ${c.getApellidos()}">
+                    Cliente
+            </option>
+        </select>
+    </div>
+
+    <div>
+        <button type="submit" class="button modificar">Actualizar</button>
+        <a th:href="@{/trabajos/listado}" class="button volver">Cancelar</a>
+    </div>
+</form>
+</body>
+</html>
+
+

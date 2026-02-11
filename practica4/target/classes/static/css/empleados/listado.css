@@ -1,0 +1,78 @@
+/* empleados/listado.css */
+
+.listado {
+    width: 90%;
+    margin: 2rem auto;
+    font-family: Arial, sans-serif;
+}
+
+.listado h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #444;
+}
+
+.listado table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+.listado th,
+.listado td {
+    padding: 0.75rem;
+    border: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.listado th {
+    background-color: #FFB3BA;
+    color: #333;
+}
+
+.listado tr:nth-child(even) {
+    background-color: #B5EAD7;
+}
+
+.listado tr:nth-child(odd) {
+    background-color: #FFF;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin-right: 0.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: #333;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Botón Editar */
+.button.modificar {
+    background-color: #B5EAD7; /* pastel menta */
+}
+.button.modificar:hover {
+    background-color: #9cd1bf;
+}
+
+/* Botón Borrar */
+.button.borrar {
+    background-color: #FFB3BA;
+}
+.button.borrar:hover {
+    background-color: #e09995;
+}
+
+/* Botón Volver / Nuevo */
+.button.crear,
+.button.volver {
+    background-color: #FFDAC1;
+}
+.button.volver:hover,
+.button.crear:hover {
+    background-color: #e6c3ad;
+}

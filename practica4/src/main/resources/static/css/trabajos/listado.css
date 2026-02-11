@@ -1,0 +1,46 @@
+.listado {
+    background-color: #FFF5E1;    /* crema pálido */
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.listado table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.listado th,
+.listado td {
+    border: 1px solid #E0D7C6;    /* marrón muy claro */
+    padding: 8px 12px;
+    text-align: left;
+}
+
+.listado thead {
+    background-color: #FFEAD2;    /* durazno pastel */
+}
+
+.listado tr:hover {
+    background-color: #FFF8F0;    /* rosa muy suave */
+}
+
+/* Botones en listado */
+.listado .button.modificar {
+    background-color: #A8E6CF;    /* menta pastel */
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.listado .button.volver {
+    background-color: #D5C1E8;    /* lila pastel */
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+}
