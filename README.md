@@ -125,12 +125,20 @@ practica4/
 │   │       └── templates/                         # Vistas dinámicas (Thymeleaf)
 │   │           ├── indice.html
 │   │           ├── clientes/
+│   │           │   ├── borrar.html
+│   │           │   ├── formularios.html
+│   │           │   ├── listado.html
+│   │           │   └── menu.html
 │   │           ├── empleados/
 │   │           │   ├── borrar.html
 │   │           │   ├── formularios.html
 │   │           │   ├── listado.html
 │   │           │   └── menu.html
 │   │           └── trabajos/
+│   │               ├── borrar.html
+│   │               ├── formularios.html
+│   │               ├── listado.html
+│   │               └── menu.html
 ├── pom.xml                                        # Gestión de dependencias Maven
 └── README.md
 ```
